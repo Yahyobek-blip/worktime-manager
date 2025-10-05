@@ -1,0 +1,19 @@
+<h2>Панель Главного админа</h2>
+
+<p>
+  <a href="/admin/">Админка</a> |
+  <a href="/">Домой</a> |
+  <a href="{% url 'app_logout' %}">Выйти</a>
+</p>
+
+<ul>
+  {% for d in dirs %}
+    <li>
+      {{ d.title }} ({{ d.period_start }} — {{ d.period_end }}) — статус: {{ d.get_status_display }}
+      | <a href="{% url 'send_directive' d.id %}">Отправить администраторам</a>
+      | <a href="{% url 'approve_directive' d.id %}">Утвердить итог</a>
+    </li>
+  {% empty %}
+    <li>Нет распоряжений</li>
+  {% endfor %}
+</ul>

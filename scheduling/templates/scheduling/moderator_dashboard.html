@@ -1,0 +1,29 @@
+<h2>Панель модератора (read-only)</h2>
+
+<h3>Распоряжения</h3>
+
+<p>
+  <a href="/admin/">Админка</a> |
+  <a href="/">Домой</a> |
+  <a href="{% url 'app_logout' %}">Выйти</a>
+</p>
+
+<ul>
+  {% for d in dirs %}
+    <li>{{ d.title }} — статус: {{ d.get_status_display }}</li>
+  {% empty %}<li>Нет</li>{% endfor %}
+</ul>
+
+<h3>Распределения</h3>
+<ul>
+  {% for a in allocs %}
+    <li>{{ a.admin_user }} — {{ a.directive.title }} — статус: {{ a.get_status_display }}</li>
+  {% empty %}<li>Нет</li>{% endfor %}
+</ul>
+
+<h3>Смены</h3>
+<ul>
+  {% for s in shifts %}
+    <li>{{ s.worker_user }} — {{ s.work_date }} — {{ s.hours }} ч. — {% if s.locked %}зафиксировано{% else %}в работе{% endif %}</li>
+  {% empty %}<li>Нет</li>{% endfor %}
+</ul>

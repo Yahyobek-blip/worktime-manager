@@ -1,0 +1,20 @@
+<h2>Панель Админа</h2>
+
+<p>
+  <a href="/admin/">Админка</a> |
+  <a href="/">Домой</a> |
+  <a href="{% url 'app_logout' %}">Выйти</a>
+</p>
+
+<ul>
+  {% for a in allocs %}
+    <li>
+      {{ a.directive.title }} — часов: {{ a.total_hours_for_admin }} — статус: {{ a.get_status_display }}
+      {% if a.status != "LOCKED" %}
+        | <a href="{% url 'admin_confirm_allocation' a.id %}">Подтвердить и заблокировать</a>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>Нет назначенных распределений</li>
+  {% endfor %}
+</ul>
